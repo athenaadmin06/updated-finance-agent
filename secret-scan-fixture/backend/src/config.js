@@ -1,7 +1,12 @@
+const { DefaultAzureCredential } = require('@azure/identity');
+const { SecretClient } = require('@azure/keyvault-secrets');
+
+const vaultUrl = process.env.AZURE_KEYVAULT_URL || 'https://code-scanning-key-vault.vault.azure.net/';
+
 // FAKE credentials for scanner testing only
-module.exports = {
+const config = {
   aws: {
-    accessKeyId: 'AKIAQ7TD3MO9K2LF8WXZ',
+    accessKeyId: undefined, // populated from Azure Key Vault by loadSecrets()
     region: 'us-east-1',
   },
   awsSecretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYQ9mTdKq3Lz',
@@ -13,3 +18,22 @@ module.exports = {
   adminPassword: 'Tr0ub4dor&3xK9mQ',
   db_password: 'Mq7Td3KoBackendMainDb01wK9mQ2v',
 };
+
+async function loadSecrets() {
+  const client = new SecretClient(vaultUrl, new DefaultAzureCredential());
+  const secret = (await client.getSecret('code-scan-api-key')).value;
+  config.aws.accessKeyId = secret;
+  return config;
+}
+
+// Await config.ready before using config.aws.accessKeyId
+Object.defineProperty(config, 'loadSecrets', {
+  value: loadSecrets,
+  enumerable: false,
+});
+Object.defineProperty(config, 'ready', {
+  value: loadSecrets(),
+  enumerable: false,
+});
+
+module.exports = config;
