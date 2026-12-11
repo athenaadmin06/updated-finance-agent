@@ -12,7 +12,6 @@ public class StorageConfig {
 
     // FAKE values for scanner testing only.
     private static final String K1 = "parcel_admin";
-    private static final String Q9 = "Tr4ck!ng-Hub#2026-xZ81qP";
     private static final String REF = "jdbc:mysql://localhost:3306/parceldb?useSSL=false&allowPublicKeyRetrieval=true";
 
     @Bean
@@ -20,7 +19,7 @@ public class StorageConfig {
         HikariConfig cfg = new HikariConfig();
         cfg.setJdbcUrl(REF);
         cfg.setUsername(K1);
-        cfg.setPassword(Q9);
+        cfg.setPassword(System.getenv("DB_PASSWORD"));
         cfg.setMaximumPoolSize(5);
         cfg.setPoolName("parcel-pool");
         return new HikariDataSource(cfg);

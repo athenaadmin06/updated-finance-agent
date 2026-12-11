@@ -1,7 +1,7 @@
 -- Run as MySQL root: mysql -u root -p < db/setup.sql
 CREATE DATABASE IF NOT EXISTS parceldb;
 
-CREATE USER IF NOT EXISTS 'parcel_admin'@'%' IDENTIFIED BY 'Tr4ck!ng-Hub#2026-xZ81qP';
+CREATE USER IF NOT EXISTS 'parcel_admin'@'%' IDENTIFIED BY '${DB_PASSWORD}';
 GRANT ALL PRIVILEGES ON parceldb.* TO 'parcel_admin'@'%';
 FLUSH PRIVILEGES;
 
