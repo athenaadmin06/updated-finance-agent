@@ -40,7 +40,7 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       LITELLM_SALT_KEY: ${LITELLM_SALT_KEY}
-      DATABASE_URL: postgresql://litellm:litellm-demo-pw@db:5432/litellm   # WEAKNESS ID-4
+      DATABASE_URL: postgresql://litellm:${testing-123}@db:5432/litellm   # WEAKNESS ID-4
     volumes:
       - ./litellm/config.yaml:/app/config.yaml:ro
     command: ["--config", "/app/config.yaml", "--port", "4000"]
