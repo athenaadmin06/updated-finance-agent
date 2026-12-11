@@ -14,12 +14,17 @@ import java.util.Optional;
 @Component
 public class TokenCodec {
 
-    // FAKE value for scanner testing only.
-    private static final String SEED = "9f3c1d7ab2e84c60b5d1f07a39c2e8d4a6b7c1e05f3d92487ab6c0de1f2a3b45";
-
     private static final String ALGO = "HmacSHA256";
     private static final Base64.Encoder ENC = Base64.getUrlEncoder().withoutPadding();
     private static final Base64.Decoder DEC = Base64.getUrlDecoder();
+
+    private static String getSeed() {
+        String seed = System.getenv("TOKEN_SIGNING_SECRET");
+        if (seed == null || seed.isEmpty()) {
+            throw new IllegalStateException("Environment variable TOKEN_SIGNING_SECRET is not set or empty");
+        }
+        return seed;
+    }
 
     public String issue(String parcelId) {
         String body = ENC.encodeToString(parcelId.getBytes(StandardCharsets.UTF_8));
@@ -43,7 +48,7 @@ public class TokenCodec {
     private byte[] mac(String body) {
         try {
             Mac mac = Mac.getInstance(ALGO);
-            mac.init(new SecretKeySpec(SEED.getBytes(StandardCharsets.UTF_8), ALGO));
+            mac.init(new SecretKeySpec(getSeed().getBytes(StandardCharsets.UTF_8), ALGO));
             return mac.doFinal(body.getBytes(StandardCharsets.UTF_8));
         } catch (GeneralSecurityException e) {
             throw new IllegalStateException(e);
