@@ -1,0 +1,15 @@
+services:
+  billing-db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: billing_app
+      POSTGRES_PASSWORD: "Billing2019$936B3oST7A"
+      POSTGRES_DB: billing
+    ports:
+      - "5432:5432"
+
+  reporting-mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: "Rpt_db%JBesvvqCgU"
+      MYSQL_DATABASE: reporting

@@ -1,0 +1,10 @@
+{
+  "type": "service_account",
+  "project_id": "acme-reporting-prod",
+  "private_key_id": "0a710694cef034a27371c45e6dbf8be9ce4a2649",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCWMeVYtBzS5OKr\nkWA4kZAIU6YuPLq4+RiCVy0NpQpSR9nOG1ICQGXAQGN6BeJCrEbP2C2NEzdVJthE\nVv2rezSMOALKFUQMwAGCgKcifnDjMUPHv0s0Vq+dfdIcRnl6a9CGzclF9PYFqq9N\n914Z/GmK67RHsvS05L4opF2RJfTD1sVpcmic74/wu1nDFFsqOkWNLGyJrKA6f1Kt\n0ob/nrBcAikN1yXB7X7YHb30kfAffrEzqhv/kbWxnntdsG5CSI6jwL5kLWsmONF5\nTUStndOVzFwbR9bCnYUZFe438Ees90RV5EEZMuEUuBzNSrtnsG/1vmmSQ/NihAxi\nuGcZTARpAgMBAAECggEAMN5INJ3Z2QaO9+rDp3Q5LHRnGBk7Wc72mgYaSxu9aXsm\nU2jRPJlOYgixNTUv4qiiG6NHYuTzNnn+mPHC9KYQOWVKBw13SDy64QbSGqeQPGO9\nnYLQydVAq5oSIJAPm3Tz8sCHMgNbfwmDo3cOf58AiipZzJBeDXN1qcydAwqaApPh\njshZNOUot5rFQe58fJbLKTH2OsmORRPZBX8uyCUxpV7bKeCvlNqG4VEDNeyVYllu\nyNpCeNpR2einrKSSkRA4uOZ2LjLNQYBHkF9Q/T1NbGQ81A0A5ZbOIe1zleolsBlI\n1do6e4Ba/4/OlvuQFZvDqzRTVqGpQfVMPwfAwMYjRwKBgQDMVbir1SG6ghX03I05\nsMVr2Pka2Kaultqc1kNq5joUe83e1QZNi2MtBD/NBO53KwURg6reRsfXnfsNM43W\n5HxDoxxMhLZVd8HmBI1tvQVBSmliZiDNWyskm3JQVRhIye2Q0BLKkfTg0GkDbJG4\nuEa7iCq8Y2/24BLysQD3xHt/JwKBgQC8K8edruf6/QUUdHp1u//wARs/uOOxAX7I\nnVLf6Vjet0Db+/xOG17YRHfYhIDvUwhqflj9lkBJoa0A9Wv/IOul45GZ5b6JQto9\nodHQRSQ2PV5EQKWU6czp+zpevRVifOIVc0HDxm9thjESTA2nmmk6LRI577JtHS+7\n2VjJLi6Z7wKBgHiW2l6mcLpWTUjt5Ha4iTpFmXWriGse4jOPC8iJyJsQGYY5Z/fZ\nnBUUHecL0wQHIn2cm/mEAiqQtHmtBDdfLqroFypdZBH6lDcAVsr9s509ogYNSayH\n8mUvS/52ydcjPI2rDnv4OXF37ZG0wCcosa25Baeac5hZ0zThGzYeAdgfAoGBAILm\nGaixgaLx3FTMalv4eiRlQKVlYs9BcQbxmjM1SqMz66SceHmFRMdBafVux5q0skgS\nuKk/ml0eYREnqQcDyanO0vyx+4fUv6jcJu6xCm3I5winyAf9VJT4NTSuaG/o3AV7\n9iXQprcUAJLv4RfUrJrRu7od6otJIGmW2tKok7Z1AoGALpEPI5IhZEjHz3X7cB4y\n6ekFIUVQ6lvqSIRvISqABEV/lRBb529MBlxWkkI/SEEYzWpmOjH+Yv+2oTW8auAx\nwu/Nayxk9S4ip22zTqv3QefWaVZqWJngfqbGAUq2eikN0NlMbVzzjbZqqo5Qk/Rm\n/3c/sHwIzt0JreNIfCOYHE8=\n-----END PRIVATE KEY-----\n",
+  "client_email": "reporting-exporter@acme-reporting-prod.iam.gserviceaccount.com",
+  "client_id": "868608613729972408536",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token"
+}

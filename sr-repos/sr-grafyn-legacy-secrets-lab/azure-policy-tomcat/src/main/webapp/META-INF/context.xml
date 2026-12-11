@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+  <Resource name="jdbc/PolicyDB"
+            auth="Container"
+            type="javax.sql.DataSource"
+            driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+            url="jdbc:sqlserver://acme-policy-sql.database.windows.net:1433;databaseName=policy;encrypt=true"
+            username="policy_app"
+            password="PolicySql!do3yWDaiKDvw"
+            maxTotal="20" maxIdle="5" />
+</Context>

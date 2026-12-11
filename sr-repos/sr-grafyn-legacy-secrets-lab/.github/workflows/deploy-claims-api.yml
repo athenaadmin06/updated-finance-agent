@@ -1,0 +1,21 @@
+name: Deploy claims API
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet publish azure-claims-api -c Release -o publish
+      - uses: azure/login@v2
+        with:
+          creds: '{"clientId": "60647f7c-8131-4660-9505-67f71fe7164b", "clientSecret": "3tD9_bElRrAmlSjn.7XsN4BGbk1x4xVE9DORbaK7", "subscriptionId": "17f9e7ec-9aca-4337-8f1e-c2f4b665c0ad", "tenantId": "e2e367a4-f59e-4b92-8028-1998044b0e6e"}'
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: acme-claims-api
+          package: publish

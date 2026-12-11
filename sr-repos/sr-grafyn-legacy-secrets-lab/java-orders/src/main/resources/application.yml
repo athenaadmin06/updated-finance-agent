@@ -1,0 +1,11 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://orders-db.prod.internal:5432/orders
+    username: orders_app
+    password: SpringDs%8bGOQ2kHbK
+  jpa:
+    hibernate:
+      ddl-auto: validate

@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:sqlserver://acme-claims-sql.database.windows.net:1433;database=claims;encrypt=true;trustServerCertificate=false
+    username: claims_app
+    password: ClaimsSql!m0WKf00rDzGj
+  cloud:
+    azure:
+      servicebus:
+        connection-string: Endpoint=sb://acme-claims-events.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=335MLWTxh8Sxb7+rpo+Dosj8P5e0gy9CjjCS9DCfCvs=
+        entity-name: claim-submitted
+        entity-type: queue
+  security:
+    oauth2:
+      client:
+        registration:
+          azure:
+            provider: azure
+            client-id: fc337caa-2a1a-4751-997a-4f3af7dd466f
+            client-secret: DdyiXRX9cVw9HS.VH5UN-ZLqVneHiLhTeyvIVm6T
+            scope: openid, profile
+        provider:
+          azure:
+            issuer-uri: https://login.microsoftonline.com/e2e367a4-f59e-4b92-8028-1998044b0e6e/v2.0
